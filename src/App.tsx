@@ -8,7 +8,7 @@ import Footer from './Footer'
 import { ThemeProvider } from '@mui/material/styles'
 import theme from './theme'
 import Introduction from './Introduction'
-import Price from './price'
+import Price from './Price'
 import GuideMap from './GuideMap'
 import QA from './QA'
 import Access from './Access'
@@ -18,10 +18,10 @@ import Blog from './Blog'
 function App() {
 	return (
 		<>
-			<Box sx={{ position: 'fixed', top: 0, zIndex: 1000, width: '100%' }}>
-				<Header />
-			</Box>
 			<ThemeProvider theme={theme}>
+				<Box sx={{ position: 'fixed', top: 0, zIndex: 1000, width: '100%' }}>
+					<Header />
+				</Box>
 				<Typography variant='body1' align='center' sx={{ mt: 10, mb: 1 }}>
 					2021年オープン/2024年リニューアル
 				</Typography>
@@ -30,7 +30,15 @@ function App() {
 					<br />
 					貸切サウナととのうと
 				</Typography>
-				<Container maxWidth='sm' sx={{ mt: '40px', mb: '70px' }}>
+
+				<Container
+					maxWidth='md'
+					sx={{
+						mt: { xs: 3, sm: 5 },
+						mb: { xs: 10, sm: 12 },
+						px: { xs: 2, sm: 3 },
+					}}
+				>
 					<Box id='top'>
 						<TopLogo />
 					</Box>
@@ -41,11 +49,12 @@ function App() {
 					<Box id='price'>
 						<Price />
 					</Box>
-					<Box id='guidMap'>
+					<Box id='guideMap'>
 						<GuideMap />
 					</Box>
-					<Box id='QA'> </Box>
-					<QA />
+					<Box id='qa'>
+						<QA />{' '}
+					</Box>
 
 					<Box id='access'>
 						<Access />
@@ -57,10 +66,11 @@ function App() {
 						<Blog />
 					</Box>
 				</Container>
+
+				<Box sx={{ position: 'fixed', bottom: 0, zIndex: 1000, width: '100%' }}>
+					<Footer />
+				</Box>
 			</ThemeProvider>
-			<Box sx={{ position: 'fixed', bottom: 0, zIndex: 1000, width: '100%' }}>
-				<Footer />
-			</Box>
 		</>
 	)
 }

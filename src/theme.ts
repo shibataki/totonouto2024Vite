@@ -1,70 +1,79 @@
 import { createTheme } from '@mui/material/styles'
 
-const theme = createTheme()
+const baseTheme = createTheme()
 
-theme.typography.h1 = {
-	color: '#FFF',
-	fontSize: '2.0rem', // 32px (デフォルトの16px基準)
-	'@media (min-width:600px)': {
-		fontSize: '2.5rem', // 40px
+const theme = createTheme({
+	palette: {
+		mode: 'dark',
+		background: {
+			default: '#000000',
+			paper: '#1A1A1A',
+		},
+		text: {
+			primary: '#FFFFFF',
+		},
 	},
-	[theme.breakpoints.up('md')]: {
-		fontSize: '3.0rem', // 48px
-	},
-}
-
-theme.typography.h2 = {
-	color: '#FFF',
-	fontSize: '1.5rem', // 24px
-	'@media (min-width:600px)': {
-		fontSize: '2.0rem', // 32px
-	},
-	[theme.breakpoints.up('md')]: {
-		fontSize: '2.5rem', // 40px
-	},
-}
-
-theme.typography.h3 = {
-	color: '#FFF',
-	fontSize: '1.2rem', // 19.2px
-	'@media (min-width:600px)': {
-		fontSize: '1.5rem', // 24px
-	},
-	[theme.breakpoints.up('md')]: {
-		fontSize: '2.0rem', // 32px
-	},
-}
-
-theme.typography.body1 = {
-	color: '#FFF',
-	fontSize: '1rem', // 16px (デフォルトの16px基準)
-	'@media (min-width:600px)': {
-		fontSize: '1.1rem', // 17.6px
-	},
-	[theme.breakpoints.up('md')]: {
-		fontSize: '1.2rem', // 19.2px
-	},
-}
-
-theme.typography.body2 = {
-	color: '#FFF',
-	fontSize: '1rem', // 16px (デフォルトの16px基準)
-	'@media (min-width:600px)': {
-		fontSize: '1.1rem', // 17.6px
-	},
-	[theme.breakpoints.up('md')]: {
-		fontSize: '1.2rem', // 19.2px
-	},
-}
-
-theme.components = {
-	MuiLink: {
-		styleOverrides: {
-			root: {
-				color: '#99CCFF', // リンクのデフォルトカラー
+	typography: {
+		h1: {
+			color: '#FFF',
+			fontSize: '2.0rem',
+			[baseTheme.breakpoints.up('sm')]: {
+				fontSize: '2.5rem',
+			},
+			[baseTheme.breakpoints.up('md')]: {
+				fontSize: '3.0rem',
+			},
+		},
+		h2: {
+			color: '#FFF',
+			fontSize: '1.5rem',
+			[baseTheme.breakpoints.up('sm')]: {
+				fontSize: '2.0rem',
+			},
+			[baseTheme.breakpoints.up('md')]: {
+				fontSize: '2.5rem',
+			},
+		},
+		h3: {
+			color: '#FFF',
+			fontSize: '1.2rem',
+			[baseTheme.breakpoints.up('sm')]: {
+				fontSize: '1.5rem',
+			},
+			[baseTheme.breakpoints.up('md')]: {
+				fontSize: '2.0rem',
+			},
+		},
+		body1: {
+			color: '#FFF',
+			fontSize: '1rem',
+			[baseTheme.breakpoints.up('sm')]: {
+				fontSize: '1.1rem',
+			},
+			[baseTheme.breakpoints.up('md')]: {
+				fontSize: '1.2rem',
+			},
+		},
+		body2: {
+			color: '#FFF',
+			fontSize: '1rem',
+			[baseTheme.breakpoints.up('sm')]: {
+				fontSize: '1.1rem',
+			},
+			[baseTheme.breakpoints.up('md')]: {
+				fontSize: '1.2rem',
 			},
 		},
 	},
-}
+	components: {
+		MuiLink: {
+			styleOverrides: {
+				root: {
+					color: '#99CCFF',
+				},
+			},
+		},
+	},
+})
 
 export default theme

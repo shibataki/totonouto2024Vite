@@ -1,11 +1,12 @@
-import { Box, Typography } from '@mui/material'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import CardMedia from '@mui/material/CardMedia'
-import { CardActionArea } from '@mui/material'
-
-import Link from '@mui/material/Link'
-
+import {
+	Box,
+	Card,
+	CardActionArea,
+	CardContent,
+	CardMedia,
+	Link,
+	Typography,
+} from '@mui/material'
 import { useSectionView } from './hooks/useSectionView'
 
 const cardContents: {
@@ -54,7 +55,7 @@ const cardContents: {
 	},
 	{
 		title: 'ととのうとプチリニューアル？',
-		text: '2024年7月のプチリニューアルのお知らせ',
+		text: '2024年7月のプチリニューアルのお知らせ。',
 		date: '2024/07/21',
 		url: '/article4/',
 		image:
@@ -63,7 +64,7 @@ const cardContents: {
 	},
 	{
 		title: 'ととのうとの予約方法',
-		text: '貸切サウナととのうとの予約方法をご紹介',
+		text: '貸切サウナととのうとの予約方法をご紹介。',
 		date: '2024/07/24',
 		url: '/article5/',
 		image:
@@ -72,7 +73,7 @@ const cardContents: {
 	},
 	{
 		title: '大阪八尾のサウナ飯',
-		text: '貸切サウナととのうとの店主が近隣のサウナ飯をご紹介',
+		text: '貸切サウナととのうとの店主が近隣のサウナ飯をご紹介。',
 		date: '2024/07/27',
 		url: '/article6/',
 		image:
@@ -100,7 +101,7 @@ const cardContents: {
 	},
 	{
 		title:
-			'サウナ好きのご友人へのプレゼントに最適!貸切サウナととのうとeギフトカードのご利用方法',
+			'サウナ好きのご友人へのプレゼントに最適！貸切サウナととのうとeギフトカードのご利用方法',
 		text: 'サウナ好きのご友人や貸切サウナのプレゼントはいかがでしょうか。本記事では貸切サウナをプレゼントできるeギフトカードの購入方法とご利用方法を紹介します。',
 		date: '2024/09/01',
 		url: '/article9/',
@@ -120,7 +121,7 @@ const cardContents: {
 	},
 	{
 		title: '新アロマ入荷！セルフロウリュでお楽しみいただけます。',
-		text: '新たに入荷した5種類の天然アロマとその特徴についてご紹介いたします',
+		text: '新たに入荷した5種類の天然アロマとその特徴についてご紹介いたします。',
 		date: '2024/12/06',
 		url: '/article10/',
 		image:
@@ -148,8 +149,8 @@ const cardContents: {
 	},
 	{
 		title: '2025/4/13(日)に第二回サ談会を開催します。',
-		text: 'サウナに入って、ご飯を食べて、語らい合うひととき...大阪府八尾市の貸切サウナ「ととのうと」を解放し、風呂文化に触れるひとときを企画します。サウナって？熱くない？苦しくない？初心者の方でも、馴染みのない方でも、愉しめる場を提供いたします。',
-		date: '2025/3/16',
+		text: 'サウナに入って、ご飯を食べて、語らい合うひととき…大阪府八尾市の貸切サウナ「ととのうと」を開放し、風呂文化に触れるひとときを企画します。サウナって？熱くない？苦しくない？初心者の方でも、馴染みのない方でも、愉しめる場を提供いたします。',
+		date: '2025/03/16',
 		url: 'https://square.link/u/BFtRaccQ',
 		image:
 			'https://firebasestorage.googleapis.com/v0/b/totonouto.appspot.com/o/img%2Fothers%2F%E3%82%B5%E8%AB%87%E4%BC%9A%2F%E3%82%B5%E8%AB%87%E4%BC%9A_02_%E3%82%A2%E3%83%BC%E3%83%88%E3%83%9B%E3%82%99%E3%83%BC%E3%83%88%E3%82%99%201.jpeg?alt=media&token=b9745725-fc92-4838-a8d4-acf50681056a',
@@ -165,61 +166,129 @@ const cardContents: {
 		alt: 'ととのうとロゴ',
 	},
 ]
-cardContents.sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+
+const sortedContents = [...cardContents].sort(
+	(a, b) => Date.parse(b.date) - Date.parse(a.date),
+)
 
 export default function Blog() {
 	const ref = useSectionView('blog', 'ブログ')
+
 	return (
-		<div ref={ref}>
-			<Box sx={{ color: '#FFF', mx: 3, mb: 10 }}>
-				<Typography variant='h2' align='center'>
-					店主のブログ
-				</Typography>
+		<Box
+			ref={ref}
+			sx={{
+				color: '#FFF',
+				mt: { xs: 6, sm: 10 },
+				mb: { xs: 8, sm: 12 },
+			}}
+		>
+			<Typography variant='h2' align='center' sx={{ mb: { xs: 3, sm: 5 } }}>
+				店主のブログ
+			</Typography>
 
-				{cardContents.map((contents) => (
-					<Link
-						href={contents.url}
-						sx={{ textDecoration: 'none' }}
-						key={contents.title}
-					>
-						<Card
-							sx={{
-								maxWidth: 345,
-								backgroundColor: '#000',
-								color: '#FFF',
-								border: 'solid white 1px',
-								p: 2,
-								mx: 'auto',
-								my: 2,
-							}}
+			<Box
+				sx={{
+					display: 'grid',
+					gridTemplateColumns: {
+						xs: '1fr',
+						sm: '1fr 1fr',
+						md: '1fr 1fr 1fr',
+					},
+					gap: { xs: 2.5, sm: 3 },
+				}}
+			>
+				{sortedContents.map((contents) => {
+					const isExternal = contents.url.startsWith('http')
+					return (
+						<Link
+							href={contents.url}
+							target={isExternal ? '_blank' : undefined}
+							rel={isExternal ? 'noopener noreferrer' : undefined}
+							sx={{ textDecoration: 'none', display: 'block', height: '100%' }}
+							key={contents.title}
 						>
-							<CardActionArea>
-								<CardMedia
-									component='img'
-									width='100%'
-									image={contents.image}
-									alt={contents.alt}
-								/>
-								<CardContent>
-									<Typography
-										align='center'
-										gutterBottom
-										variant='h3'
-										component='div'
+							<Card
+								sx={{
+									height: '100%',
+									backgroundColor: '#1A1A1A',
+									color: '#FFF',
+									border: '1px solid rgba(255, 255, 255, 0.2)',
+									transition: 'border-color 0.2s ease',
+									'&:hover': {
+										borderColor: '#FFF',
+									},
+								}}
+							>
+								<CardActionArea
+									sx={{
+										height: '100%',
+										display: 'flex',
+										flexDirection: 'column',
+										alignItems: 'stretch',
+										justifyContent: 'flex-start',
+									}}
+								>
+									<CardMedia
+										component='img'
+										image={contents.image}
+										alt={contents.alt}
+										sx={{
+											width: '100%',
+											aspectRatio: '16 / 10',
+											objectFit: 'cover',
+										}}
+									/>
+									<CardContent
+										sx={{
+											flexGrow: 1,
+											display: 'flex',
+											flexDirection: 'column',
+											justifyContent: 'space-between',
+											p: 2,
+										}}
 									>
-										{contents.title}
-									</Typography>
-
-									<Typography variant='body2'>{contents.text}</Typography>
-									<Typography variant='body1' align='right'>
-										{contents.date}
-									</Typography>
-								</CardContent>
-							</CardActionArea>
-						</Card>
-					</Link>
-				))}
+										<Box>
+											<Typography
+												gutterBottom
+												variant='h3'
+												component='div'
+												sx={{
+													fontSize: { xs: '16px', sm: '17px' },
+													lineHeight: 1.4,
+													mb: 1,
+												}}
+											>
+												{contents.title}
+											</Typography>
+											<Typography
+												variant='body2'
+												sx={{
+													color: 'rgba(255, 255, 255, 0.8)',
+													lineHeight: 1.6,
+												}}
+											>
+												{contents.text}
+											</Typography>
+										</Box>
+										<Typography
+											variant='body2'
+											align='right'
+											sx={{
+												mt: 2,
+												color: 'rgba(255, 255, 255, 0.6)',
+												fontSize: '12px',
+											}}
+										>
+											{contents.date}
+										</Typography>
+									</CardContent>
+								</CardActionArea>
+							</Card>
+						</Link>
+					)
+				})}
 			</Box>
-		</div>
+		</Box>
 	)
 }

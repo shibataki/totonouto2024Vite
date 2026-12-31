@@ -1,27 +1,41 @@
-import { Box, Typography } from '@mui/material'
-
-import Link from '@mui/material/Link'
+import { Box, Link, Typography } from '@mui/material'
 
 export default function Footer() {
 	return (
 		<Box
 			sx={{
-				background: '#CF3636',
-				border: 'none',
-				height: '64px',
+				backgroundColor: '#CF3636',
+				height: { xs: '56px', sm: '64px' },
 				display: 'flex',
 				alignItems: 'center',
 				justifyContent: 'center',
 			}}
 		>
 			<Link
-				component='a'
-				rel='nofollow'
 				href='https://squareup.com/appointments/book/80qow5lpnzjxk6/LKYP0BZWKK5VX/services'
+				rel='nofollow noopener noreferrer'
 				underline='none'
-				sx={{ width: '100%', textAlign: 'center' }}
+				sx={{
+					width: '100%',
+					height: '100%',
+					display: 'flex',
+					alignItems: 'center',
+					justifyContent: 'center',
+					'&:hover': {
+						backgroundColor: '#b82e2e',
+					},
+				}}
 			>
-				<Typography sx={{ color: '#FFF', fontSize: '30px' }} variant='body1'>
+				<Typography
+					component='span'
+					variant='inherit'
+					sx={{
+						color: '#FFF',
+						fontSize: { xs: '20px', sm: '24px', md: '28px' },
+						fontWeight: 'bold',
+						lineHeight: 1.2,
+					}}
+				>
 					ご予約はこちらから
 				</Typography>
 			</Link>

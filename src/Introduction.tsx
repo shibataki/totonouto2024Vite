@@ -1,6 +1,5 @@
 import { Suspense } from 'react'
-import { Box, Typography, Container } from '@mui/material'
-
+import { Box, Typography } from '@mui/material'
 import Slider from 'react-slick'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
@@ -18,6 +17,7 @@ type IntroArray = {
 	urls: string[]
 	typo: string[]
 }[]
+
 const IntroObj: IntroArray = [
 	{
 		alt: '貸切サウナととのうと',
@@ -56,7 +56,7 @@ const IntroObj: IntroArray = [
 		],
 		typo: [
 			'囲炉裏を囲み食事や暖をとり、家族と語らい合う日本古来の様式を取り入れたサウナ室。',
-			'同時に6名様までご利用できる広さのサウナ室になります。プライベートな個室空間をお楽しみください',
+			'同時に6名様までご利用できる広さのサウナ室になります。プライベートな個室空間をお楽しみください。',
 			'ご友人同士でお話を楽しんだり、カップルでゆったり過ごしたり、さまざまな入り方でお楽しみいただけます。',
 		],
 	},
@@ -67,8 +67,8 @@ const IntroObj: IntroArray = [
 			'https://firebasestorage.googleapis.com/v0/b/totonouto.appspot.com/o/img%2FIntroduction%2Fnozawa2.jpeg?alt=media&token=aab78cc2-a0a8-422d-b30e-2aa2570a9e22',
 		],
 		typo: [
-			'フィンランドのスモークサウナから着想し訪れる人を誘導する',
-			'胴縁炙り仕上げの壁。熊取の大工野澤棟梁により施工されました。',
+			'フィンランドのスモークサウナから着想し、訪れる人を誘導する胴縁炙り仕上げの壁。',
+			'熊取の大工 野澤棟梁により施工されました。',
 		],
 	},
 	{
@@ -82,8 +82,7 @@ const IntroObj: IntroArray = [
 		],
 		typo: [
 			'外気浴するスペース。',
-			'八尾の庭師 だるま 中塚氏により',
-			'2100年に森になることを想定し作庭されました。',
+			'八尾の庭師 だるま 中塚氏により、2100年に森になることを想定し作庭されました。',
 			'草花に囲まれた外気浴は格別です。',
 			'最高のととのい空間での休憩をお楽しみください。',
 		],
@@ -94,9 +93,9 @@ const IntroObj: IntroArray = [
 			'https://firebasestorage.googleapis.com/v0/b/totonouto.appspot.com/o/img%2FIntroduction%2Ftaki.jpeg?alt=media&token=a7aab4aa-a3e4-4b08-909f-5141774659b9',
 		],
 		typo: [
-			'サウナを愛する皆様に是非とも体感いただきたい、頭上より降り注ぐ滝',
-			'頭からドバッと水を被りたい方におすすめです。※冬場は水がかなり冷たく',
-			'豊岡親子により施行されました',
+			'サウナを愛する皆様に是非とも体感いただきたい、頭上より降り注ぐ滝。',
+			'頭からドバッと水を被りたい方におすすめです。※冬場は水がかなり冷たくなります。',
+			'豊岡親子により施工されました。',
 			'場所が少しわかりにくいですので、詳細は受付にておたずねください。',
 		],
 	},
@@ -106,7 +105,7 @@ const IntroObj: IntroArray = [
 			'https://firebasestorage.googleapis.com/v0/b/totonouto.appspot.com/o/img%2FIntroduction%2Ftatemichi.jpeg?alt=media&token=e5871b55-c1b2-452e-9fcb-c527c7514808',
 		],
 		typo: [
-			'立道親子により施行されました。',
+			'立道親子により施工されました。',
 			'しっとりとした空間に明かりを灯します。',
 			'夜の灯りも是非お楽しみください。カップルでもご友人同士でも楽しめる素敵な空間です。',
 		],
@@ -126,65 +125,90 @@ function IntroductionCard({ alt, urls, text }: IntroductionCardProps) {
 	}
 
 	return (
-		<Container
+		<Box
 			sx={{
 				color: '#FFF',
+				backgroundColor: '#3A3A3A',
+				p: { xs: 2, sm: 3 },
+				borderRadius: 1,
+				display: 'flex',
+				flexDirection: 'column',
+				justifyContent: 'space-between',
+				height: '100%',
+				minWidth: 0, // ★これがないと react-slick が右にはみ出す
+				boxSizing: 'border-box', // ★paddingを含めて100%に収める
 			}}
 		>
-			<Box
-				sx={{
-					width: '100%',
-					backgroundColor: '#3A3A3A',
-				}}
-			>
-				<Typography variant='h3'>{alt}</Typography>
-				<Box sx={{ p: 1, mt: 3 }}>
-					{text.map((text) => (
-						<Typography variant='body1' key={text}>
-							{text}
+			<Box>
+				<Typography variant='h3' sx={{ mb: 2 }}>
+					{alt}
+				</Typography>
+				<Box sx={{ mb: 2 }}>
+					{text.map((line, idx) => (
+						<Typography variant='body1' key={idx} sx={{ mb: 0.75 }}>
+							{line}
 						</Typography>
 					))}
 				</Box>
-				<Box sx={{ display: 'flex', my: 2 }}>
-					<Box sx={{ width: '70%', margin: 'auto' }}>
-						<Suspense fallback={<div>Loading...</div>}>
-							<Slider {...settings}>
-								{urls.map((url, i) => (
-									<Box
-										component='img'
-										width='100%'
-										src={url}
-										alt={alt + i}
-										key={url}
-										sx={{ objectFit: 'fill' }}
-									/>
-								))}
-							</Slider>
-						</Suspense>
-					</Box>
-				</Box>
 			</Box>
-		</Container>
+
+			<Box sx={{ width: '100%', maxWidth: '400px', mx: 'auto', mt: 'auto' }}>
+				<Suspense fallback={<div>Loading...</div>}>
+					<Slider {...settings}>
+						{urls.map((url, i) => (
+							<Box
+								component='img'
+								src={url}
+								alt={`${alt} ${i + 1}`}
+								key={url}
+								sx={{
+									width: '100%',
+									height: 'auto',
+									objectFit: 'cover',
+									display: 'block',
+									borderRadius: 1,
+								}}
+							/>
+						))}
+					</Slider>
+				</Suspense>
+			</Box>
+		</Box>
 	)
 }
 
 export default function Introduction() {
 	const ref = useSectionView('introduction', 'イントロダクション')
 	return (
-		<div ref={ref}>
-			<Typography variant='h2' sx={{ textAlign: 'center', mb: 5 }}>
+		<Box ref={ref} sx={{ mb: { xs: 6, sm: 8 } }}>
+			<Typography
+				variant='h2'
+				sx={{
+					textAlign: 'center',
+					mb: { xs: 3, sm: 5 },
+				}}
+			>
 				ととのうとの
-				<br />
+				<Box component='br' sx={{ display: { xs: 'block', sm: 'none' } }} />
 				施設一覧
 			</Typography>
-			{IntroObj.map((content, i) => (
-				<IntroductionCard
-					key={i}
-					alt={content.alt}
-					urls={content.urls}
-					text={content.typo}
-				/>
-			))}
-		</div>
+
+			<Box
+				sx={{
+					display: 'grid',
+					gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+					gap: { xs: 3, sm: 4 },
+				}}
+			>
+				{IntroObj.map((content, i) => (
+					<IntroductionCard
+						key={i}
+						alt={content.alt}
+						urls={content.urls}
+						text={content.typo}
+					/>
+				))}
+			</Box>
+		</Box>
 	)
 }

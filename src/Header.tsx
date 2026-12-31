@@ -1,21 +1,23 @@
-import { Box, Typography } from '@mui/material'
-import AppBar from '@mui/material/AppBar'
-import Toolbar from '@mui/material/Toolbar'
-import IconButton from '@mui/material/IconButton'
-import MenuIcon from '@mui/icons-material/Menu'
-import Drawer from '@mui/material/Drawer'
 import { useState } from 'react'
-import List from '@mui/material/List'
-import ListItem from '@mui/material/ListItem'
-import ListItemButton from '@mui/material/ListItemButton'
-import Link from '@mui/material/Link'
-
+import {
+	AppBar,
+	Box,
+	Drawer,
+	IconButton,
+	Link,
+	List,
+	ListItem,
+	ListItemButton,
+	Toolbar,
+	Typography,
+} from '@mui/material'
+import MenuIcon from '@mui/icons-material/Menu'
 import { Link as Scroll } from 'react-scroll'
 
 type IconObj = { name: string; url: string; url2: string }
 const Icons: IconObj[] = [
 	{
-		name: '貸切裏サウナととのうとの公式LINE',
+		name: '貸切サウナととのうとの公式LINE',
 		url: 'https://firebasestorage.googleapis.com/v0/b/totonouto.appspot.com/o/img%2FHeader%2FLINE.png?alt=media&token=143a3c7c-fb0e-4529-994a-9caf2e851200',
 		url2: 'https://lin.ee/vQYTxe4',
 	},
@@ -25,31 +27,23 @@ const Icons: IconObj[] = [
 		url2: 'https://twitter.com/sauna_totonouto',
 	},
 	{
-		name: '貸切サウナととのうとのinstagram',
+		name: '貸切サウナととのうとのInstagram',
 		url: 'https://firebasestorage.googleapis.com/v0/b/totonouto.appspot.com/o/img%2FHeader%2FInstagram.png?alt=media&token=71d0b586-2a87-4c24-a51c-ef54e4f4c3d4',
 		url2: 'https://www.instagram.com/sauna_totonouto/?hl=ja',
 	},
 	{
-		name: '貸切サウナととのうとのfacebook',
+		name: '貸切サウナととのうとのFacebook',
 		url: 'https://firebasestorage.googleapis.com/v0/b/totonouto.appspot.com/o/img%2FHeader%2Ffacebook.png?alt=media&token=0f10422b-2692-47d2-aca3-9d5e7b6fc912',
 		url2: 'https://www.facebook.com/sauna.totonouto',
 	},
 ]
-//画像のプリロード
 
-const images: HTMLImageElement[] = []
-var count = 0
-Icons.forEach((contents) => {
-	images[count] = new Image()
-	images[count].src = contents.url
-	count += 1
-})
 const scrollItems: { id: string; text: string }[] = [
 	{ id: 'top', text: 'ページ最上部' },
 	{ id: 'introduction', text: '施設紹介' },
 	{ id: 'price', text: '料金' },
-	{ id: 'guidMap', text: 'フロアマップ' },
-	{ id: 'QA', text: 'よくある質問' },
+	{ id: 'guideMap', text: 'フロアマップ' },
+	{ id: 'qa', text: 'よくある質問' },
 	{ id: 'access', text: 'アクセス' },
 	{ id: 'campaign', text: 'キャンペーン' },
 	{ id: 'blog', text: '店主のブログ' },
@@ -60,20 +54,32 @@ export default function Header() {
 
 	return (
 		<AppBar position='static'>
-			<Toolbar variant='dense' sx={{ backgroundColor: '#000', height: '40px' }}>
+			<Toolbar
+				variant='dense'
+				sx={{
+					backgroundColor: '#000',
+					minHeight: { xs: '44px', sm: '52px' },
+					px: { xs: 1.5, sm: 3 },
+				}}
+			>
 				<IconButton
 					edge='start'
 					color='inherit'
 					aria-label='menu'
 					onClick={() => setIsOpen(true)}
-					sx={{ mr: 2 }}
+					sx={{ mr: { xs: 1, sm: 2 } }}
 				>
 					<MenuIcon />
 				</IconButton>
+
 				<Drawer anchor='left' open={isOpen} onClose={() => setIsOpen(false)}>
 					<Box
 						onClick={() => setIsOpen(false)}
-						sx={{ backgroundColor: '#3a3a3a', height: '100%' }}
+						sx={{
+							backgroundColor: '#3a3a3a',
+							height: '100%',
+							minWidth: { xs: 200, sm: 240 },
+						}}
 					>
 						<List>
 							{scrollItems.map((content) => (
@@ -85,10 +91,16 @@ export default function Header() {
 											duration={600}
 											offset={-60}
 											onClick={() => setIsOpen(false)}
+											style={{ width: '100%' }}
 										>
 											<Typography
-												variant='h2'
-												sx={{ fontSize: 20, color: '#FFF' }}
+												component='span'
+												variant='inherit'
+												sx={{
+													fontSize: { xs: '18px', sm: '20px' },
+													color: '#FFF',
+													lineHeight: 1.5,
+												}}
 											>
 												{content.text}
 											</Typography>
@@ -97,11 +109,19 @@ export default function Header() {
 								</ListItem>
 							))}
 							<ListItem disablePadding>
-								<Link href='/saunaWords/' sx={{ textDecoration: 'none' }}>
+								<Link
+									href='/saunaWords/'
+									sx={{ textDecoration: 'none', width: '100%' }}
+								>
 									<ListItemButton>
 										<Typography
-											variant='h2'
-											sx={{ fontSize: 20, color: '#FFF' }}
+											component='span'
+											variant='inherit'
+											sx={{
+												fontSize: { xs: '18px', sm: '20px' },
+												color: '#FFF',
+												lineHeight: 1.5,
+											}}
 										>
 											サウナ用語集
 										</Typography>
@@ -111,12 +131,17 @@ export default function Header() {
 							<ListItem disablePadding>
 								<Link
 									href='https://sauna-ikitai.com/saunas/11891'
-									sx={{ textDecoration: 'none' }}
+									sx={{ textDecoration: 'none', width: '100%' }}
 								>
 									<ListItemButton>
 										<Typography
-											variant='h2'
-											sx={{ fontSize: 20, color: '#FFF' }}
+											component='span'
+											variant='inherit'
+											sx={{
+												fontSize: { xs: '18px', sm: '20px' },
+												color: '#FFF',
+												lineHeight: 1.5,
+											}}
 										>
 											サウナイキタイ
 										</Typography>
@@ -126,19 +151,46 @@ export default function Header() {
 						</List>
 					</Box>
 				</Drawer>
-				<Typography variant='h2' sx={{ fontSize: 10 }}>
+
+				<Typography
+					component='div'
+					variant='inherit'
+					sx={{
+						fontSize: { xs: '10px', sm: '12px', md: '13px' },
+						lineHeight: 1.3,
+						color: '#FFF',
+						mr: 1,
+					}}
+				>
 					貸切サウナととのうと
-					<br />
+					<Box component='br' sx={{ display: { xs: 'block', md: 'none' } }} />
+					<Box component='span' sx={{ display: { xs: 'none', md: 'inline' } }}>
+						{' '}
+						｜{' '}
+					</Box>
 					関西/大阪/プライベートな個室空間でととのう
 				</Typography>
-				<Box sx={{ mr: 0, ml: 'auto' }}>
-					{Icons.map((Icon) => (
-						<Box component='a' href={Icon.url2} key={Icon.name} rel='nofollow'>
+
+				<Box
+					sx={{
+						ml: 'auto',
+						display: 'flex',
+						alignItems: 'center',
+						gap: { xs: 0.75, sm: 1.5 },
+						flexShrink: 0,
+					}}
+				>
+					{Icons.map((icon) => (
+						<Box component='a' href={icon.url2} key={icon.name} rel='nofollow'>
 							<Box
 								component='img'
-								src={Icon.url}
-								alt={Icon.name}
-								sx={{ ml: 1, width: '20px', height: '20px' }}
+								src={icon.url}
+								alt={icon.name}
+								sx={{
+									width: { xs: '18px', sm: '22px' },
+									height: { xs: '18px', sm: '22px' },
+									display: 'block',
+								}}
 							/>
 						</Box>
 					))}
